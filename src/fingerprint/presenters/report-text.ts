@@ -39,7 +39,13 @@ export function describeClaim(claim: ClaimCheck): string {
   }
 }
 
+/** 结果报告，末尾带免责说明。 */
 export function formatAnalysis(analysis: Analysis, claim: ClaimCheck | null): string {
+  return [...analysisLines(analysis, claim), '', DISCLAIMER].join('\n')
+}
+
+/** 结果报告正文（不含免责说明），供需要在中间插入其他内容的报告复用。 */
+export function analysisLines(analysis: Analysis, claim: ClaimCheck | null): string[] {
   const lines = [`Decision: ${DECISIONS[analysis.decision]}`]
   const results = analysis.results
   const top = results[0]
@@ -63,8 +69,7 @@ export function formatAnalysis(analysis: Analysis, claim: ClaimCheck | null): st
     )
     lines.push('', `Replies: ${replies.join(', ')}`)
   }
-  lines.push('', DISCLAIMER)
-  return lines.join('\n')
+  return lines
 }
 
 function sessionTitle(score: Exclude<SessionScore, { kind: 'not_found' }>): string {

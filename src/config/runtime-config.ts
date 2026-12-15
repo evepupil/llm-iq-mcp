@@ -1,3 +1,5 @@
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import type { LoadOptions } from 'lmfpd-sdk'
 
 /** 从环境变量读出的运行配置。变量说明见 docs/技术设计.md「运行配置」。 */
@@ -6,6 +8,8 @@ export interface RuntimeConfig {
   readonly dataSource: string | readonly string[] | undefined
   /** 参考数据缓存文件；undefined 表示用 SDK 默认位置。 */
   readonly cacheFile: string | undefined
+  /** 渠道配置文件路径。 */
+  readonly channelsFile: string
 }
 
 export function readRuntimeConfig(env: NodeJS.ProcessEnv): RuntimeConfig {
@@ -17,6 +21,7 @@ export function readRuntimeConfig(env: NodeJS.ProcessEnv): RuntimeConfig {
   return {
     dataSource: sources.length === 0 ? undefined : sources.length === 1 ? sources[0] : sources,
     cacheFile: cacheFile || undefined,
+    channelsFile: env.LLM_IQ_CHANNELS?.trim() || join(homedir(), '.llm-iq-mcp', 'channels.json'),
   }
 }
 

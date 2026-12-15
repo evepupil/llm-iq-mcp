@@ -37,6 +37,23 @@ claude mcp add llm-iq -- npx -y llm-iq-mcp
 | sonnet | claude-sonnet-5.5 | 99.7% | matches claim |
 | haiku | claude-haiku-5.5 | 100.0% | matches claim |
 
+**测某个 API 渠道**：直接说「测一下 https://relay.example.com/v1 的 claude-opus-5-5，key 是 sk-xxx」，MCP 会自己发 3 个请求并打分，约 1–2 分钟。这样给的 Key 会留在对话记录里；不想这样就写进配置文件 `~/.llm-iq-mcp/channels.json`，然后说「测一下渠道 relay-a」：
+
+```json
+{
+  "channels": {
+    "relay-a": {
+      "base_url": "https://relay.example.com/v1",
+      "api_key": "env:RELAY_A_KEY",
+      "api": "chat_completions",
+      "models": ["claude-opus-5-5"]
+    }
+  }
+}
+```
+
+`api_key` 可以直接写 Key，也可以写 `env:变量名` 从环境变量读。`api` 可选 `chat_completions`（默认）、`responses`、`messages`（Anthropic 协议）、`gemini`。
+
 **给现成回答打分**：把别处拿到的回答（和题目要求的个数）贴进来，让它调用 `fingerprint_score`。
 
 ## 工具
@@ -47,6 +64,8 @@ claude mcp add llm-iq -- npx -y llm-iq-mcp
 | `fingerprint_submit` | 提交一道题的答案，收齐后返回结果 |
 | `fingerprint_report` | 查看一个或多个会话的结果 |
 | `fingerprint_score` | 直接给 1–3 段回答打分 |
+| `fingerprint_test_channel` | 请求某个 API 渠道跑一轮检测 |
+| `fingerprint_list_channels` | 列出配置文件里的渠道（不显示 Key） |
 
 ## 结果怎么看
 
@@ -61,6 +80,7 @@ claude mcp add llm-iq -- npx -y llm-iq-mcp
 |---|---|
 | `LLM_IQ_DATA_SOURCE` | 参考数据来源：本地目录，或逗号分隔的 URL |
 | `LLM_IQ_CACHE` | 参考数据缓存文件路径 |
+| `LLM_IQ_CHANNELS` | 渠道配置文件路径，默认 `~/.llm-iq-mcp/channels.json` |
 | `HTTPS_PROXY` | 代理 |
 
 ## 开发

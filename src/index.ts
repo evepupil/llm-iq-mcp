@@ -7,6 +7,7 @@ import { loadDetector } from 'lmfpd-sdk'
 import { enableEnvProxy } from './config/proxy.js'
 import { readRuntimeConfig, toLoadOptions } from './config/runtime-config.js'
 import { createFingerprintFeature } from './fingerprint/index.js'
+import { ChannelConfigSource } from './fingerprint/services/channel-config-source.js'
 import { DetectorProvider } from './fingerprint/services/detector-provider.js'
 import { createServer } from './server.js'
 import { log } from './shared/log.js'
@@ -22,7 +23,12 @@ async function main(): Promise<void> {
 
   const server = createServer({
     version: packageVersion(),
-    features: [createFingerprintFeature({ detector })],
+    features: [
+      createFingerprintFeature({
+        detector,
+        channels: new ChannelConfigSource(config.channelsFile, process.env),
+      }),
+    ],
   })
   await server.connect(new StdioServerTransport())
   // 客户端关掉 stdin 就退出，避免后台的缓存刷新让进程挂着。
