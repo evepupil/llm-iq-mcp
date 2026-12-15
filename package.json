@@ -1,0 +1,48 @@
+{
+  "name": "llm-iq-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server that fingerprints the LLM behind your chat client or API channel, powered by Dubias (lmfpd-sdk)",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "llm-iq-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "fingerprint",
+    "model-detection",
+    "dubias",
+    "lmfpd"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "check": "biome check . && tsc --noEmit && vitest run",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "lmfpd-sdk": "^0.2.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
